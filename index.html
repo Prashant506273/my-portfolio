@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="Hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>my portfolio | Portfolio</title>
+  <!--
+    📌 Single-file project (HTML + CSS + JS). Beginner-friendly.
+     you should creat and recover(external CSS/JS practice).
+  -->
+  <style>
+    :root{
+      --bg:#0b1220;--card:#111a2e;--text:#e8ecf3;--muted:#9fb0cf;--accent:#6ee7b7;--accent-2:#60a5fa;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0b1220,#0e1629 30%,#0b1220);color:var(--text)}
+    a{color:var(--accent-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Navbar */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.8);backdrop-filter:blur(8px);border-bottom:1px solid #1e2a44}
+    .nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+    .brand{font-weight:800;letter-spacing:.5px}
+    .brand span{color:var(--accent)}
+    .links{display:flex;gap:16px}
+    .links a{padding:8px 10px;border-radius:10px}
+    .links a:hover{background:#16223b}
+    .menu-btn{display:none;background:#16223b;border:1px solid #223357;color:var(--text);padding:8px 10px;border-radius:10px}
+
+    /* Sections */
+    section{max-width:1100px;margin:0 auto;padding:56px 16px}
+    .grid{display:grid;gap:16px}
+    .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+    /* Hero */
+    .hero{display:grid;gap:24px;grid-template-columns:1.1fr .9fr;align-items:center}
+    .tag{display:inline-flex;gap:8px;align-items:center;background:#0f1a31;border:1px solid #1c2b4b;color:var(--muted);padding:6px 10px;border-radius:999px;font-size:13px}
+    .title{font-size:44px;line-height:1.1;margin:10px 0 6px}
+    .subtitle{color:var(--muted)}
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{background:var(--accent);color:#0a0f1d;font-weight:700;padding:10px 14px;border:0;border-radius:12px;cursor:pointer}
+    .btn.secondary{background:#1a2a4a;color:var(--text);border:1px solid #2a3e67}
+    .card{background:var(--card);border:1px solid #1b2847;border-radius:18px;padding:16px}
+
+    /* Skills */
+    .skill{background:#0f1a31;border:1px solid #1d2b49;padding:10px;border-radius:12px}
+    .meter{height:8px;background:#0a1327;border:1px solid #1a2b4f;border-radius:999px;overflow:hidden}
+    .meter>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0}
+
+    /* Projects */
+    .project{display:flex;flex-direction:column;gap:10px}
+    .project img{width:100%;height:150px;object-fit:cover;border-radius:12px;border:1px solid #1b2847}
+    .project .stack{font-size:12px;color:var(--muted)}
+
+    /* Contact */
+    form{display:grid;gap:12px}
+    input,textarea{background:#0e1830;color:var(--text);border:1px solid #223357;padding:10px;border-radius:10px}
+    input:focus,textarea:focus{outline:2px solid #2e4b87}
+
+    /* Footer */
+    footer{border-top:1px solid #1e2a44;color:var(--muted);padding:24px 16px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      .three{grid-template-columns:1fr}
+      .links{display:none}
+      .menu-btn{display:inline-flex}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ⬆️ NAVBAR -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">Prashant<span>.dev</span></div>
+      <div class="links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="menu-btn" id="menuBtn">☰ Menu</button>
+    </div>
+  </nav>
+
+  
+  <section id="home" class="hero">
+    <div>
+      <span class="tag">HTML • CSS • Java (Learner)</span>
+      <h1 class="title">Hi, I’m Prashant singh — aspiring <span style="color:var(--accent)">AI + Web Developer</span></h1>
+      <p class="subtitle">Beginner-friendly portfolio project. in this file you learn HTML, CSS and also learn basic JS 
+        </p>
+      <div class="cta">
+        <a class="btn" href="#projects">See Projects</a>
+        <button class="btn secondary" id="themeBtn">Toggle Theme</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px">Quick Info</h3>
+      <ul style="margin:0;padding-left:18px;color:var(--muted)">
+        <li>City: India 🇮🇳</li>
+        <li>Learning: HTML, CSS, Java, DevOps basics</li>
+        <li>Goal: Frontend + AI developer</li>
+      </ul>
+    </div>
+  </section>
+
+  <!--  About -->
+  <section id="about" class="grid two">
+    <div class="card">
+      <h2>About Me</h2>
+      <p>i learn web developdevelopment responsive websites, clean UI and love automation 
+        this project used purely HTML/CSS  for basics strong </p>
+      <p>Hobbies: coding, music, gym </p>
+    </div>
+    <div class="card">
+      <h3>Education</h3>
+      <table style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr style="color:#9fb0cf">
+            <th style="text-align:left;padding:8px;border-bottom:1px solid #1b2847">Course</th>
+            <th style="text-align:left;padding:8px;border-bottom:1px solid #1b2847">Institute</th>
+            <th style="text-align:left;padding:8px;border-bottom:1px solid #1b2847">Year</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:8px;border-bottom:1px solid #1b2847">HTML & CSS Basics</td>
+            <td style="padding:8px;border-bottom:1px solid #1b2847">Self Study</td>
+            <td style="padding:8px;border-bottom:1px solid #1b2847">2025</td>
+          </tr>
+          <tr>
+            <td style="padding:8px;border-bottom:1px solid #1b2847">Java (Arrays, OOP)</td>
+            <td style="padding:8px;border-bottom:1px solid #1b2847">Self Study</td>
+            <td style="padding:8px;border-bottom:1px solid #1b2847">2025</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!--  Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid three">
+      <div class="skill">
+        <strong>HTML</strong>
+        <div class="meter" aria-label="HTML skill meter"><span style="width:80%"></span></div>
+        <small>Semantic tags, forms, tables</small>
+      </div>
+      <div class="skill">
+        <strong>CSS</strong>
+        <div class="meter"><span style="width:70%"></span></div>
+        <small>Flex, Grid, responsive</small>
+      </div>
+      <div class="skill">
+        <strong>Java (Basics)</strong>
+        <div class="meter"><span style="width:50%"></span></div>
+        <small>Arrays, loops, OOP intro</small>
+      </div>
+    </div>
+  </section>
+
+  <!--  Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid three">
+      <article class="project card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Landing page"/>
+        <h3>Landing Page (HTML & CSS)</h3>
+        <p class="stack">#flexbox #buttons #navbar</p>
+        <p>Simple responsive landing page with hero, features and footer.</p>
+        <a href="#" onclick="alert('Tip: नया पेज बनाकर is project का code डालें!')">View Code</a>
+      </article>
+
+      <article class="project card">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop" alt="Portfolio"/>
+        <h3>Portfolio (this page)</h3>
+        <p class="stack">#grid #cards #table</p>
+        <p>Single-file portfolio: HTML+CSS+JS basics.</p>
+        <a href="#top">Edit This Page</a>
+      </article>
+
+      <article class="project card">
+        <img src="https://images.unsplash.com/photo-1484417894907-623942c8ee29?q=80&w=1200&auto=format&fit=crop" alt="Form"/>
+        <h3>Contact Form UI</h3>
+        <p class="stack">#forms #validation</p>
+        <p>Neat form with required fields and basic HTML validation.</p>
+        <a href="#contact">Jump to Form</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ✉️ Contact -->
+  <section id="contact" class="grid two">
+    <div class="card">
+      <h2>Contact Me</h2>
+      <form onsubmit="handleSubmit(event)">
+        <label>
+        your name
+          <input name="name" placeholder="Your name" required />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" placeholder="you@example.com" required />
+        </label>
+        <label>
+          <label>
+            phon number
+            <input name="phone number" type="phone number" />
+          </label><br>
+          
+          Message
+          <textarea name="message" rows="2" placeholder="Write your message..." required></textarea>
+        </label>
+        <button class="btn" type="submit">Send</button>
+      </form>
+      <p id="msg" style="margin-top:8px;color:var(--muted)"></p>
+    </div>
+    <div class="card">
+      <h3>How to use (Practice Tasks)</h3>
+      <ol style="padding-left:18px;margin:0;color:var(--muted)">
+        <li> update your name, bio, skills </li>
+        <li>one external <code>style.css</code> creat and update <code>&lt;style&gt;</code>shift tha css </li>
+        <li> add 2-3 project in project section</li>
+        <li> change the colour on navaractive</li>
+        <li> change the width value of skills meterSkills</li>
+        <li>add new contact fild on your project</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Prashant.singh — Built with pure HTML & CSS
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn?.addEventListener('click',()=>{
+      navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.gap = '10px';
+      navLinks.style.marginTop = '10px';
+    });
+
+    // Theme toggle (light/dark-ish)
+    const themeBtn = document.getElementById('themeBtn');
+    let dark = true;
+    themeBtn?.addEventListener('click',()=>{
+      dark = !dark;
+      document.documentElement.style.setProperty('--bg', dark?'#0b1220':'#f5f7fb');
+      document.documentElement.style.setProperty('--card', dark?'#111a2e':'#ffffff');
+      document.documentElement.style.setProperty('--text', dark?'#e8ecf3':'#0b1220');
+      document.documentElement.style.setProperty('--muted', dark?'#9fb0cf':'#334155');
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Form submit (demo only)
+    function handleSubmit(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      document.getElementById('msg').textContent = `Thanks, ${data.name}! Your message is saved locally (demo).`;
+      e.target.reset();
+        
+  
+  } 
+
+  </script>
+  
+</body>
+</html>
